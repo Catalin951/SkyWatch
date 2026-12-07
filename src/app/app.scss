@@ -6,4 +6,4 @@ header {
   .logo { font-weight: 700; font-size: 1.2rem; margin-left: 0; }
   nav { display: flex; align-items: center; gap: 0.5rem; }
 }
-main { flex: 1; min-height: 0; }
+main { flex: 1; min-height: 0; position: relative; }

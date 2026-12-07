@@ -10,7 +10,7 @@ import { environment } from '../../environments/environment';
 @Component({
   selector: 'app-map',
   template: `<div #mapDiv class="map"></div>`,
-  styles: `:host, .map { display: block; width: 100%; height: 100%; }`,
+  styles: `:host { position: absolute; inset: 0; } .map { width: 100%; height: 100%; }`,
 })
 export class MapComponent implements AfterViewInit, OnDestroy {
   private mapDiv = viewChild.required<ElementRef<HTMLDivElement>>('mapDiv');
