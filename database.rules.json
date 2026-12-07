@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid && (!newData.child('rol').exists() || newData.child('rol').val() === data.child('rol').val() || (!data.exists() && newData.child('rol').val() === 'user'))"
+      }
+    },
+    "favorite": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" }
+    },
+    "checkins": {
+      ".read": true,
+      "$locId": { "$uid": { ".write": "auth != null && auth.uid === $uid" } }
+    }
+  }
+}

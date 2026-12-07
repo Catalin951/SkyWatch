@@ -1,0 +1,8 @@
+
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+.card {
+  max-width: 340px; margin: 3rem auto; display: flex; flex-direction: column; gap: 0.6rem;
+  padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  input, button { padding: 0.55rem; font-size: 1rem; }
+  .err { color: #c00; margin: 0; }
+}

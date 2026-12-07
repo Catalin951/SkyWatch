@@ -1,0 +1,15 @@
+<header>
+  <a routerLink="/" class="logo">SkyWatch</a>
+  <nav>
+    @if (auth.user(); as u) {
+      <span>{{ u.displayName || u.email }}@if (auth.rol() === 'admin') { (admin) }</span>
+      <button (click)="auth.logout()">Ieșire</button>
+    } @else {
+      <a routerLink="/login">Autentificare</a>
+      <a routerLink="/register">Cont nou</a>
+    }
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>

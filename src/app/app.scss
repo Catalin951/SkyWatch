@@ -1,0 +1,9 @@
+:host { display: flex; flex-direction: column; height: 100vh; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 1rem; background: #0b1026; color: #fff;
+  a { color: #fff; text-decoration: none; margin-left: 1rem; }
+  .logo { font-weight: 700; font-size: 1.2rem; margin-left: 0; }
+  nav { display: flex; align-items: center; gap: 0.5rem; }
+}
+main { flex: 1; min-height: 0; }
