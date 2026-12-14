@@ -1,5 +1,5 @@
-// Copiază acest fișier în environment.ts și completează valorile.
-// environment.ts NU se urcă pe GitHub (e în .gitignore).
+// Copy this file to environment.ts and fill in the values.
+// environment.ts is not committed (see .gitignore).
 export const environment = {
   firebase: {
     apiKey: '',
@@ -11,13 +11,14 @@ export const environment = {
     appId: '',
   },
   arcgis: {
-    // API key din ArcGIS Developers, cu acces la item-urile private (straturile de mai jos).
-    // Gol = acces prin login cu contul ArcGIS (varianta de rezervă pentru demo).
+    // ArcGIS Developers API key with access to the private items below
+    // (query on all three layers, editing on Locuri_Observare and Observatii, routing).
+    // Leave it empty to sign in with an ArcGIS Online account instead (demo fallback).
     apiKey: '',
     layers: {
-      poluareLuminoasa: '', // URL Feature Service Poluare_Luminoasa
-      locuriObservare: '', // URL Feature Service Locuri_Observare
-      observatii: '', // URL Feature Service Observatii
+      lightPollution: '', // Feature Service URL of Poluare_Luminoasa
+      observationSpots: '', // Feature Service URL of Locuri_Observare
+      observations: '', // Feature Service URL of Observatii
     },
   },
 };

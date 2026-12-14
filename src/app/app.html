@@ -2,7 +2,8 @@
   <a routerLink="/" class="logo">SkyWatch</a>
   <nav>
     @if (auth.user(); as u) {
-      <span>{{ u.displayName || u.email }}@if (auth.rol() === 'admin') { (admin) }</span>
+      <a routerLink="/favorites">Favorite</a>
+      <span>{{ u.displayName || u.email }}@if (auth.role() === 'admin') { (admin) }</span>
       <button (click)="auth.logout()">Ieșire</button>
     } @else {
       <a routerLink="/login">Autentificare</a>

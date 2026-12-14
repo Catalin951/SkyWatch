@@ -7,11 +7,20 @@
       }
     },
     "favorite": {
-      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" }
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$spotId": { ".validate": "newData.isBoolean()" }
+      }
     },
     "checkins": {
       ".read": true,
-      "$locId": { "$uid": { ".write": "auth != null && auth.uid === $uid" } }
+      "$spotId": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['ora_sosire', 'expira_la']) && newData.child('ora_sosire').isNumber() && newData.child('expira_la').isNumber()"
+        }
+      }
     }
   }
 }

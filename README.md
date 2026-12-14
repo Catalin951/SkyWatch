@@ -15,16 +15,22 @@ npm start          # http://localhost:4200
 
 ## Structură
 
-| Folder | Modul | Responsabil |
-|---|---|---|
-| `src/app/map` | Modul Hartă: straturi, legendă, locație, (M2) rază + rută | Catalin |
-| `src/app/services/score` | Serviciu Scor: Open-Meteo + SunCalc + formula | Rares |
-| `src/app/auth` | Login / înregistrare (Firebase Auth), `users/{uid}` | Robert |
-| `src/app/observations` | Observații cu foto, locuri propuse (M2) | Robert |
-| `src/app/admin` | Check-in live + aprobare locuri (M2/M3) | Robert |
-| `database.rules.json` | Reguli Firebase Realtime Database | Robert |
+| Folder | Ce conține | Task-uri | Responsabil |
+|---|---|---|---|
+| `src/app/map` | Harta, straturile colorate, selectorul de oră, raza, Top 3, ruta, propunerea unui loc; `spot-panel/` = panoul locului selectat | T7, T8, T9 | Catalin |
+| `src/app/services/weather` | Norii pe ore de la Open-Meteo | T3 | Rares |
+| `src/app/services/score` | Luna (SunCalc) + formula scorului | T4 | Rares |
+| `src/app/services/spots` | Locurile din `Locuri_Observare` (sau datele de test din `sample-spots.ts`) | T2, T8, T13 | Rares |
+| `src/app/services/routing` | Ruta cu ArcGIS Routing | T9 | Catalin |
+| `src/app/auth` | Login / înregistrare (Firebase Auth), `authGuard` | T11 | Robert |
+| `src/app/observations` | Observații cu fotografie în stratul `Observatii` | T5, T12 | Robert |
+| `src/app/favorites` | Favorite (`favorite/{uid}`) + pagina „Favoritele mele” | T13 | Robert |
+| `src/app/checkins` | Check-in live „Observ aici diseară” (`checkins/{locId}`) | T14 | Robert |
+| `database.rules.json` | Reguli Firebase Realtime Database | T11, T14 | Robert |
+
+Cât timp `arcgis.layers.observationSpots` e gol în `environment.ts`, aplicația folosește 10 locuri de test din `sample-spots.ts`.
 
 ## Straturi ArcGIS Online
 
 `Poluare_Luminoasa` (poligoane, clasa_bortle 1–9), `Locuri_Observare` (puncte), `Observatii` (puncte + atașamente foto).
-URL-urile Feature Service se pun în `environment.ts` → `arcgis.layers`.
+URL-urile Feature Service se pun în `environment.ts` → `arcgis.layers` (`lightPollution`, `observationSpots`, `observations`).

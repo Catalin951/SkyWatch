@@ -1,0 +1,82 @@
+@let s = scored();
+<header>
+  <h3>{{ s.spot.name }}</h3>
+  <button class="close" (click)="closed.emit()" aria-label="Închide">×</button>
+</header>
+
+<p class="score">
+  <span class="badge" [class]="scoreClass(s.score)">{{ s.score }}</span> / 100 la ora aleasă
+</p>
+<dl>
+  <dt>Tip</dt><dd>{{ s.spot.type || '–' }}</dd>
+  <dt>Clasa Bortle</dt><dd>{{ s.spot.bortle ?? 'necunoscută' }}</dd>
+  <dt>Nori</dt><dd>{{ s.cloudCover === null ? 'fără prognoză' : s.cloudCover + '%' }}</dd>
+  <dt>Luna</dt>
+  <dd>
+    {{ s.moon.illumination * 100 | number: '1.0-0' }}% luminată,
+    {{ s.moon.altitude > 0 ? 'deasupra orizontului' : 'sub orizont' }}
+  </dd>
+</dl>
+
+<p class="checkins">
+  {{ checkinCount() }} {{ checkinCount() === 1 ? 'persoană observă' : 'persoane observă' }} aici diseară
+</p>
+
+@if (auth.user()) {
+  <div class="actions">
+    <button (click)="toggleFavorite()" [disabled]="saving()">
+      {{ isFavorite() ? '★ Scoate din favorite' : '☆ Adaugă la favorite' }}
+    </button>
+    <button (click)="toggleCheckin()" [disabled]="saving()" [class.active]="checkedIn()">
+      {{ checkedIn() ? 'Renunță la check-in' : 'Observ aici diseară' }}
+    </button>
+    @if (observations.configured) {
+      <button (click)="showForm.set(!showForm())">Adaugă observație</button>
+    }
+  </div>
+
+  @if (showForm()) {
+    <form class="observation" (ngSubmit)="submitObservation()">
+      <label>
+        Calitatea cerului
+        <select name="quality" [(ngModel)]="quality">
+          <option [ngValue]="5">5 – excelent</option>
+          <option [ngValue]="4">4 – bun</option>
+          <option [ngValue]="3">3 – mediu</option>
+          <option [ngValue]="2">2 – slab</option>
+          <option [ngValue]="1">1 – foarte slab</option>
+        </select>
+      </label>
+      <label>
+        Descriere
+        <textarea name="description" rows="3" [(ngModel)]="description"></textarea>
+      </label>
+      <label>
+        Fotografie
+        <input type="file" accept="image/*" (change)="onPhotoSelected($event)" />
+      </label>
+      <button type="submit" class="primary" [disabled]="saving()">Salvează</button>
+    </form>
+  }
+} @else {
+  <p class="note">Autentifică-te ca să salvezi favorite, să dai check-in sau să adaugi observații.</p>
+}
+
+@if (feedback()) {
+  <p class="feedback">{{ feedback() }}</p>
+}
+
+@if (recent().length) {
+  <h4>Observații recente</h4>
+  <ul class="recent">
+    @for (o of recent(); track $index) {
+      <li>
+        <div>
+          <strong>{{ o.quality }}/5</strong> · {{ o.date | date: 'd MMM, HH:mm' }}
+        </div>
+        @if (o.description) { <div>{{ o.description }}</div> }
+        @if (o.photoUrl) { <img [src]="o.photoUrl" alt="Fotografie a cerului" /> }
+      </li>
+    }
+  </ul>
+}

@@ -9,29 +9,29 @@ import { AuthService } from '../auth.service';
   template: `
     <form class="card" (ngSubmit)="submit()">
       <h2>Cont nou</h2>
-      <input name="nume" placeholder="Nume" [(ngModel)]="nume" required />
+      <input name="name" placeholder="Nume" [(ngModel)]="name" required />
       <input name="email" type="email" placeholder="Email" [(ngModel)]="email" required />
-      <input name="parola" type="password" placeholder="Parolă (min. 6 caractere)" [(ngModel)]="parola" required />
-      @if (eroare()) { <p class="err">{{ eroare() }}</p> }
+      <input name="password" type="password" placeholder="Parolă (min. 6 caractere)" [(ngModel)]="password" required />
+      @if (error()) { <p class="err">{{ error() }}</p> }
       <button type="submit">Creează cont</button>
       <a routerLink="/login">Ai deja cont? Autentifică-te</a>
     </form>
   `,
 })
 export class Register {
-  private auth = inject(AuthService);
-  private router = inject(Router);
-  nume = '';
-  email = '';
-  parola = '';
-  eroare = signal('');
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  protected name = '';
+  protected email = '';
+  protected password = '';
+  protected readonly error = signal('');
 
   async submit() {
     try {
-      await this.auth.register(this.nume, this.email, this.parola);
+      await this.auth.register(this.name, this.email, this.password);
       this.router.navigateByUrl('/');
     } catch (e: any) {
-      this.eroare.set(e.message ?? 'Eroare la înregistrare');
+      this.error.set(e.message ?? 'Eroare la înregistrare');
     }
   }
 }

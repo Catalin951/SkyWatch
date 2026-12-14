@@ -1,0 +1,25 @@
+:host { display: flex; flex-direction: column; gap: 0.5rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h3 { margin: 0; font-size: 1.05rem; }
+h4 { margin: 0.4rem 0 0; font-size: 0.95rem; }
+.close { background: none; border: none; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.score { margin: 0; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.6rem; }
+dt { color: #aab2cc; }
+dd { margin: 0; }
+.checkins { margin: 0; color: #c9d3ff; }
+.actions, .observation { display: flex; flex-direction: column; gap: 0.4rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; }
+input, select, textarea, button { font: inherit; padding: 0.4rem 0.5rem; border-radius: 6px; border: 1px solid #3a4266; background: #161c3a; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.primary { background: #2d6cdf; border-color: #2d6cdf; font-weight: 600; }
+button.active { border-color: #2ecc71; color: #2ecc71; }
+.note { margin: 0; color: #aab2cc; font-size: 0.8rem; }
+.feedback { margin: 0; padding: 0.5rem; border-radius: 6px; background: #2a2f4f; }
+.badge { display: inline-block; min-width: 2rem; text-align: center; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 700; color: #111; }
+.badge.good { background: #2ecc71; }
+.badge.ok { background: #f1c40f; }
+.badge.poor { background: #e74c3c; color: #fff; }
+.recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.recent img { width: 100%; border-radius: 6px; margin-top: 0.3rem; }

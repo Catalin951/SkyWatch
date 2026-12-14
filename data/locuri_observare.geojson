@@ -1,0 +1,175 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.085,
+          44.515
+        ]
+      },
+      "properties": {
+        "nume": "Pădurea Băneasa",
+        "tip": "pădure",
+        "clasa_bortle": 7,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.27,
+          44.42
+        ]
+      },
+      "properties": {
+        "nume": "Lacul Cernica",
+        "tip": "lac",
+        "clasa_bortle": 6,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.18,
+          44.7
+        ]
+      },
+      "properties": {
+        "nume": "Snagov",
+        "tip": "lac",
+        "clasa_bortle": 5,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.08,
+          44.73
+        ]
+      },
+      "properties": {
+        "nume": "Ciolpani",
+        "tip": "câmp",
+        "clasa_bortle": 5,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.14,
+          44.17
+        ]
+      },
+      "properties": {
+        "nume": "Comana",
+        "tip": "pădure",
+        "clasa_bortle": 4,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.25,
+          45.03
+        ]
+      },
+      "properties": {
+        "nume": "Dealu Mare",
+        "tip": "deal",
+        "clasa_bortle": 4,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.65,
+          45.15
+        ]
+      },
+      "properties": {
+        "nume": "Dealul Istrița",
+        "tip": "deal",
+        "clasa_bortle": 4,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.7,
+          44.6
+        ]
+      },
+      "properties": {
+        "nume": "Balta Ialomiței",
+        "tip": "câmp",
+        "clasa_bortle": 3,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.38,
+          45.37
+        ]
+      },
+      "properties": {
+        "nume": "Colți, Munții Buzăului",
+        "tip": "munte",
+        "clasa_bortle": 3,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.93,
+          45.52
+        ]
+      },
+      "properties": {
+        "nume": "Vârful Ciucaș",
+        "tip": "munte",
+        "clasa_bortle": 2,
+        "status": "aprobat",
+        "propus_de": "seed"
+      }
+    }
+  ]
+}

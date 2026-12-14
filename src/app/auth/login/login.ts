@@ -10,26 +10,26 @@ import { AuthService } from '../auth.service';
     <form class="card" (ngSubmit)="submit()">
       <h2>Autentificare</h2>
       <input name="email" type="email" placeholder="Email" [(ngModel)]="email" required />
-      <input name="parola" type="password" placeholder="Parolă" [(ngModel)]="parola" required />
-      @if (eroare()) { <p class="err">{{ eroare() }}</p> }
+      <input name="password" type="password" placeholder="Parolă" [(ngModel)]="password" required />
+      @if (error()) { <p class="err">{{ error() }}</p> }
       <button type="submit">Intră în cont</button>
       <a routerLink="/register">Nu ai cont? Înregistrează-te</a>
     </form>
   `,
 })
 export class Login {
-  private auth = inject(AuthService);
-  private router = inject(Router);
-  email = '';
-  parola = '';
-  eroare = signal('');
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  protected email = '';
+  protected password = '';
+  protected readonly error = signal('');
 
   async submit() {
     try {
-      await this.auth.login(this.email, this.parola);
+      await this.auth.login(this.email, this.password);
       this.router.navigateByUrl('/');
     } catch (e: any) {
-      this.eroare.set(e.message ?? 'Eroare la autentificare');
+      this.error.set(e.message ?? 'Eroare la autentificare');
     }
   }
 }

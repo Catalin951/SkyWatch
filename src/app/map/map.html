@@ -1,0 +1,84 @@
+<div #mapDiv class="map"></div>
+
+<aside class="panel controls">
+  <h3>Unde se vede cerul?</h3>
+  @if (usingSampleData) {
+    <p class="note">Date de test: stratul Locuri_Observare nu e configurat încă.</p>
+  }
+
+  <label>
+    Ora observației
+    <input
+      type="datetime-local"
+      [min]="minTime"
+      [max]="maxTime"
+      [ngModel]="observationTime()"
+      (ngModelChange)="onTimeChange($event)"
+    />
+  </label>
+
+  <label>
+    Raza
+    <select [ngModel]="radiusKm()" (ngModelChange)="radiusKm.set($event)">
+      @for (r of radiusOptions; track r) {
+        <option [ngValue]="r">{{ r }} km</option>
+      }
+    </select>
+  </label>
+
+  <button class="primary" (click)="findBestSpots()" [disabled]="busy()">Cel mai bun loc pentru diseară</button>
+
+  @if (busy()) {
+    <p class="note">Se calculează…</p>
+  }
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  @if (topSpots().length) {
+    <ol class="top">
+      @for (s of topSpots(); track s.spot.id) {
+        <li>
+          <button class="link" (click)="focusSpot(s)">{{ s.spot.name }}</button>
+          <span class="badge" [class]="scoreClass(s.score)">{{ s.score }}</span>
+          <button (click)="showRoute(s)" [disabled]="busy()">Rută</button>
+        </li>
+      }
+    </ol>
+  }
+
+  @if (route(); as r) {
+    <p class="route">
+      Drum cu mașina:
+      @if (r.minutes !== null) { {{ r.minutes | number: '1.0-0' }} min }
+      @if (r.kilometers !== null) { · {{ r.kilometers | number: '1.0-1' }} km }
+    </p>
+  }
+
+  @if (auth.user()) {
+    @if (proposalPoint()) {
+      <form class="proposal" (ngSubmit)="submitProposal()">
+        <strong>Propune un loc</strong>
+        <input name="proposalName" placeholder="Numele locului" [(ngModel)]="proposalName" required />
+        <select name="proposalType" [(ngModel)]="proposalType">
+          <option value="belvedere">belvedere</option>
+          <option value="deal">deal</option>
+          <option value="munte">munte</option>
+          <option value="lac">lac</option>
+          <option value="câmp">câmp</option>
+          <option value="pădure">pădure</option>
+        </select>
+        <div class="row">
+          <button type="submit" class="primary" [disabled]="busy()">Trimite</button>
+          <button type="button" (click)="cancelProposal()">Renunță</button>
+        </div>
+      </form>
+    } @else {
+      <button (click)="startProposal()" [disabled]="pickingProposal()">Propune un loc</button>
+    }
+  }
+</aside>
+
+@if (selected(); as s) {
+  <app-spot-panel class="panel details" [scored]="s" (closed)="selected.set(null)" />
+}
