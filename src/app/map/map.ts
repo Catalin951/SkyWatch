@@ -144,6 +144,15 @@ export class MapComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /** Removes the drawn route from the map and hides the travel info. */
+  protected clearRoute() {
+    const current = this.route();
+    if (current) {
+      this.overlay.remove(current.graphic);
+    }
+    this.route.set(null);
+  }
+
   /** Route from the user to the chosen spot (extension of the recommendation use case). */
   protected async showRoute(scored: ScoredSpot) {
     if (!this.userPoint) {

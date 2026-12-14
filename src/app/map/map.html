@@ -53,6 +53,8 @@
       @if (r.minutes !== null) { {{ r.minutes | number: '1.0-0' }} min }
       @if (r.kilometers !== null) { · {{ r.kilometers | number: '1.0-1' }} km }
     </p>
+
+    <button type="button" (click)="clearRoute()">Ascunde ruta</button>
   }
 
   @if (auth.user()) {
