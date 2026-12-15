@@ -4,6 +4,7 @@ import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import { environment } from '../../environments/environment';
 import { Spot } from '../models/spot';
+import esriConfig from '@arcgis/core/config';
 
 export interface NewObservation {
   /** Sky quality from 1 (poor) to 5 (excellent). */
@@ -74,7 +75,7 @@ export class ObservationsService {
         date: new Date(f.attributes['data_ora']),
         quality: f.attributes['calitate_cer'],
         description: f.attributes['descriere'] ?? '',
-        photoUrl: attachments[String(id)]?.at(0)?.url ?? null,
+        photoUrl: withToken(attachments[String(id)]?.at(0)?.url ?? null),
       };
     });
   }
@@ -88,3 +89,12 @@ export class ObservationsService {
     return this.layer;
   }
 }
+
+/** The layer is private, so the image tag needs the API key in the URL to download the photo. */
+function withToken(url: string | null): string | null {
+  if (!url || !esriConfig.apiKey) {
+    return url;
+  }
+  return `${url}${url.includes('?') ? '&' : '?'}token=${esriConfig.apiKey}`;
+}
+
