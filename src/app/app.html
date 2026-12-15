@@ -3,6 +3,9 @@
   <nav>
     @if (auth.user(); as u) {
       <a routerLink="/favorites">Favorite</a>
+      @if (auth.role() === 'admin') {
+        <a routerLink="/admin">Admin</a>
+      }
       <span>{{ u.displayName || u.email }}@if (auth.role() === 'admin') { (admin) }</span>
       <button (click)="auth.logout()">Ieșire</button>
     } @else {

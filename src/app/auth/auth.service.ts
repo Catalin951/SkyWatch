@@ -41,6 +41,13 @@ export class AuthService {
     await set(ref(db, `users/${credential.user.uid}`), { nume: name, email, rol: 'user' });
   }
 
+  /** Name (or email) of another user from users/{uid}, e.g. who proposed a spot. */
+  async getUserName(uid: string): Promise<string | null> {
+    const snapshot = await get(ref(db, `users/${uid}`));
+    const profile = snapshot.val() as { nume?: string; email?: string } | null;
+    return profile?.nume || profile?.email || null;
+  }
+
   login(email: string, password: string) {
     return signInWithEmailAndPassword(auth, email, password);
   }

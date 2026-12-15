@@ -4,12 +4,13 @@ import Graphic from '@arcgis/core/Graphic';
 import Point from '@arcgis/core/geometry/Point';
 import type { QueryProperties } from '@arcgis/core/rest/support/Query';
 import { environment } from '../../../environments/environment';
-import { Spot } from '../../models/spot';
+import { ProposedSpot, Spot } from '../../models/spot';
 import { distanceKm } from '../../shared/geo';
 import { SAMPLE_SPOTS } from './sample-spots';
 
 /** Only approved spots are shown; proposals wait for an admin (T15). */
 const APPROVED = "status = 'aprobat'";
+const PROPOSED = "status = 'propus'";
 
 export interface SpotProposal {
   name: string;
@@ -31,7 +32,9 @@ export class SpotsService {
   }
 
   getApprovedSpots(): Promise<Spot[]> {
-    this.approvedSpots ??= this.spotsUrl ? this.querySpots({}) : Promise.resolve(SAMPLE_SPOTS);
+    this.approvedSpots ??= this.spotsUrl
+      ? this.queryFeatures(APPROVED, {}).then((result) => result.features.map((f) => toSpot(f, result.objectIdField)))
+      : Promise.resolve(SAMPLE_SPOTS);
     return this.approvedSpots;
   }
 
@@ -39,11 +42,12 @@ export class SpotsService {
     if (!this.spotsUrl) {
       return SAMPLE_SPOTS.filter((spot) => distanceKm(latitude, longitude, spot.latitude, spot.longitude) <= radiusKm);
     }
-    return this.querySpots({
+    const result = await this.queryFeatures(APPROVED, {
       geometry: new Point({ latitude, longitude }),
       distance: radiusKm,
       units: 'kilometers',
     });
+    return result.features.map((feature) => toSpot(feature, result.objectIdField));
   }
 
   /** Adds a spot with status "propus"; it shows up on the map only after an admin approves it. */
@@ -58,10 +62,53 @@ export class SpotsService {
       attributes: { nume: proposal.name, tip: proposal.type, clasa_bortle: bortle, status: 'propus', propus_de: uid },
     });
     const result = await this.getSpotsLayer().applyEdits({ addFeatures: [feature] });
-    const error = result.addFeatureResults.at(0)?.error;
-    if (error) {
-      throw new Error(error.message);
+    throwOnEditError(result.addFeatureResults.at(0)?.error);
+  }
+
+  /** Proposals waiting for an admin, newest first (T15). The sample data has none. */
+  async getProposedSpots(): Promise<ProposedSpot[]> {
+    if (!this.spotsUrl) {
+      return [];
     }
+    const result = await this.queryFeatures(PROPOSED, {});
+    return result.features
+      .map((feature) => ({
+        ...toSpot(feature, result.objectIdField),
+        proposedBy: feature.attributes['propus_de'] ?? null,
+      }))
+      .sort((a, b) => Number(b.id) - Number(a.id));
+  }
+
+  /**
+   * Approves a proposal: status becomes "aprobat" and the admin sets its Bortle class.
+   * Note: the admin role is checked in the app (Firebase); ArcGIS only sees the API key.
+   */
+  async approveProposal(id: string, bortle: number): Promise<void> {
+    const layer = await this.loadedSpotsLayer();
+    const result = await layer.applyEdits({
+      updateFeatures: [
+        new Graphic({ attributes: { [layer.objectIdField]: Number(id), status: 'aprobat', clasa_bortle: bortle } }),
+      ],
+    });
+    throwOnEditError(result.updateFeatureResults.at(0)?.error);
+    // The map reloads the approved spots next time it opens, so the new spot shows up.
+    this.approvedSpots = undefined;
+  }
+
+  /** Rejects a proposal by deleting it: the layer only keeps "propus" and "aprobat" spots (documentation, ch. 2). */
+  async rejectProposal(id: string): Promise<void> {
+    const layer = await this.loadedSpotsLayer();
+    const result = await layer.applyEdits({ deleteFeatures: [{ objectId: Number(id) }] });
+    throwOnEditError(result.deleteFeatureResults.at(0)?.error);
+  }
+
+  private async loadedSpotsLayer(): Promise<FeatureLayer> {
+    if (!this.spotsUrl) {
+      throw new Error('Stratul Locuri_Observare nu e configurat în environment.ts.');
+    }
+    const layer = this.getSpotsLayer();
+    await layer.load();
+    return layer;
   }
 
   private getSpotsLayer(): FeatureLayer {
@@ -69,17 +116,16 @@ export class SpotsService {
     return this.spotsLayer;
   }
 
-  private async querySpots(extra: QueryProperties): Promise<Spot[]> {
-    const layer = this.getSpotsLayer();
-    await layer.load();
+  private async queryFeatures(where: string, extra: QueryProperties) {
+    const layer = await this.loadedSpotsLayer();
     const result = await layer.queryFeatures({
-      where: APPROVED,
+      where,
       outFields: ['*'],
       returnGeometry: true,
       outSpatialReference: { wkid: 4326 },
       ...extra,
     });
-    return result.features.map((feature) => toSpot(feature, layer.objectIdField));
+    return { features: result.features, objectIdField: layer.objectIdField };
   }
 
   /** Reads the Bortle class of the light pollution polygon under a point, if that layer is configured. */
@@ -95,6 +141,12 @@ export class SpotsService {
       returnGeometry: false,
     });
     return result.features.at(0)?.attributes['clasa_bortle'] ?? null;
+  }
+}
+
+function throwOnEditError(error: { message?: string } | null | undefined): void {
+  if (error) {
+    throw new Error(error.message || 'ArcGIS a refuzat modificarea.');
   }
 }
 

@@ -1,0 +1,66 @@
+<div #mapDiv class="map"></div>
+
+<aside class="panel">
+  <header>
+    <h3>Locuri propuse</h3>
+    <button (click)="load()" [disabled]="loading()">Reîncarcă</button>
+  </header>
+
+  @if (usingSampleData) {
+    <p class="note">Stratul Locuri_Observare nu e configurat în environment.ts, deci nu există propuneri.</p>
+  }
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="note">Se încarcă…</p>
+  } @else if (!rows().length) {
+    <p class="note">Nicio propunere în așteptare.</p>
+  } @else {
+    <p class="note">Pe hartă: ◆ propuneri, • locuri deja aprobate.</p>
+    <ul>
+      @for (row of rows(); track row.proposal.id) {
+        @let p = row.proposal;
+        <li [id]="'proposal-' + p.id" [class.selected]="selectedId() === p.id">
+          <button class="link" (click)="select(p.id)">{{ p.name }}</button>
+          <small>{{ p.type || 'fără tip' }} · propus de {{ row.proposerName }}</small>
+          <small>{{ p.latitude | number: '1.4-4' }}, {{ p.longitude | number: '1.4-4' }}</small>
+
+          @if (row.nearest; as n) {
+            @if (n.km < duplicateKm) {
+              <small class="warn">Atenție: „{{ n.spot.name }}” e deja aprobat la {{ n.km | number: '1.1-1' }} km.</small>
+            } @else {
+              <small>Cel mai apropiat loc aprobat: {{ n.spot.name }}, {{ n.km | number: '1.0-0' }} km</small>
+            }
+          }
+
+          <label>
+            Clasa Bortle
+            <select [ngModel]="row.bortle" (ngModelChange)="setBortle(row, $event)" [disabled]="workingId() === p.id">
+              <option [ngValue]="null">alege…</option>
+              @for (b of bortleClasses; track b.value) {
+                <option [ngValue]="b.value">{{ b.label }}</option>
+              }
+            </select>
+          </label>
+
+          @if (confirmingRejectId() === p.id) {
+            <div class="row">
+              <span>Ștergi propunerea?</span>
+              <button class="danger" (click)="reject(row)">Da, respinge</button>
+              <button (click)="confirmingRejectId.set(null)">Nu</button>
+            </div>
+          } @else {
+            <div class="row">
+              <button class="primary" (click)="approve(row)" [disabled]="row.bortle === null || workingId() !== null">
+                Aprobă
+              </button>
+              <button (click)="confirmingRejectId.set(p.id)" [disabled]="workingId() !== null">Respinge</button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+</aside>

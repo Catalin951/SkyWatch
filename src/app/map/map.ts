@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, inject, signal, viewChild } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import esriConfig from '@arcgis/core/config';
 import ArcGISMap from '@arcgis/core/Map';
 import Graphic from '@arcgis/core/Graphic';
 import Circle from '@arcgis/core/geometry/Circle';
@@ -69,9 +68,6 @@ export class MapComponent implements AfterViewInit, OnDestroy {
   protected readonly scoreClass = scoreCssClass;
 
   async ngAfterViewInit() {
-    if (environment.arcgis.apiKey) {
-      esriConfig.apiKey = environment.arcgis.apiKey;
-    }
     const map = new ArcGISMap({ basemap: 'dark-gray-vector' });
     if (environment.arcgis.layers.lightPollution) {
       map.add(createPollutionLayer(environment.arcgis.layers.lightPollution));

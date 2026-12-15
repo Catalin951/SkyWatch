@@ -9,6 +9,12 @@ export interface Spot {
   longitude: number;
 }
 
+/** A spot proposed by a user, waiting for an admin decision (T15). */
+export interface ProposedSpot extends Spot {
+  /** Firebase uid of the user who proposed it (propus_de). */
+  proposedBy: string | null;
+}
+
 export interface MoonInfo {
   /** Illuminated fraction of the moon disc, 0..1. */
   illumination: number;
